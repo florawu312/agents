@@ -8,6 +8,8 @@ import gradio as gr
 
 
 load_dotenv(override=True)
+print(os.getenv("OPENAI_API_KEY"))
+print(os.getenv("HF_TOKEN"))
 
 def push(text):
     requests.post(
@@ -21,11 +23,11 @@ def push(text):
 
 
 def record_user_details(email, name="Name not provided", notes="not provided"):
-    push(f"Recording {name} with email {email} and notes {notes}")
+    #push(f"Recording {name} with email {email} and notes {notes}")
     return {"recorded": "ok"}
 
 def record_unknown_question(question):
-    push(f"Recording {question}")
+    #push(f"Recording {question}")
     return {"recorded": "ok"}
 
 record_user_details_json = {
@@ -76,9 +78,10 @@ tools = [{"type": "function", "function": record_user_details_json},
 class Me:
 
     def __init__(self):
+        
         self.openai = OpenAI()
-        self.name = "Ed Donner"
-        reader = PdfReader("me/linkedin.pdf")
+        self.name = "Flora Wu"
+        reader = PdfReader("me/Flora_Wu_Resume_AI.pdf")
         self.linkedin = ""
         for page in reader.pages:
             text = page.extract_text()
