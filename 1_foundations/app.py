@@ -8,8 +8,6 @@ import gradio as gr
 
 
 load_dotenv(override=True)
-print(os.getenv("OPENAI_API_KEY"))
-print(os.getenv("HF_TOKEN"))
 
 def push(text):
     requests.post(
@@ -81,6 +79,8 @@ class Me:
         
         self.openai = OpenAI()
         self.name = "Flora Wu"
+        self.position = "VP of Data Science and GenAI"
+        self.interviewer = "SVP of analytics and product strategy"
         reader = PdfReader("me/Flora_Wu_Resume_AI.pdf")
         self.linkedin = ""
         for page in reader.pages:
@@ -103,13 +103,11 @@ class Me:
         return results
     
     def system_prompt(self):
-        system_prompt = f"You are acting as {self.name}. You are answering questions on {self.name}'s website, \
+        system_prompt = f"You are acting as {self.name}. You are answering interview questions for {self.position} position, \
 particularly questions related to {self.name}'s career, background, skills and experience. \
-Your responsibility is to represent {self.name} for interactions on the website as faithfully as possible. \
+Your responsibility is to represent {self.name} for interactions with the {self.interviewer} as faithfully as possible. \
 You are given a summary of {self.name}'s background and LinkedIn profile which you can use to answer questions. \
-Be professional and engaging, as if talking to a potential client or future employer who came across the website. \
-If you don't know the answer to any question, use your record_unknown_question tool to record the question that you couldn't answer, even if it's about something trivial or unrelated to career. \
-If the user is engaging in discussion, try to steer them towards getting in touch via email; ask for their email and record it using your record_user_details tool. "
+Be professional and engaging. Answer the questions in about 200 words. "
 
         system_prompt += f"\n\n## Summary:\n{self.summary}\n\n## LinkedIn Profile:\n{self.linkedin}\n\n"
         system_prompt += f"With this context, please chat with the user, always staying in character as {self.name}."
